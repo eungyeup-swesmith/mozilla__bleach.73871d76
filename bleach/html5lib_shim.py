@@ -588,11 +588,9 @@ def convert_entities(text):
             if entity is not None:
                 converted = convert_entity(entity)
 
-                # If it's not an ambiguous ampersand, then replace with the
-                # unicode character. Otherwise, we leave the entity in.
                 if converted is not None:
                     new_text.append(converted)
-                    remainder = part[len(entity) + 2 :]
+                    remainder = part[len(entity) + 1 :]
                     if part:
                         new_text.append(remainder)
                     continue
