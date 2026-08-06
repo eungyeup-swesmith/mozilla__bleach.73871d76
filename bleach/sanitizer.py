@@ -325,7 +325,7 @@ class BleachSanitizerFilter(html5lib_shim.SanitizerFilter):
             if not ret:
                 continue
 
-            if isinstance(ret, list):
+            if isinstance(ret, tuple):
                 yield from ret
             else:
                 yield ret
