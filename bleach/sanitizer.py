@@ -396,8 +396,7 @@ class BleachSanitizerFilter(html5lib_shim.SanitizerFilter):
                 return self.disallowed_token(token)
 
         elif token_type == "Comment":
-            if not self.strip_html_comments:
-                # call lxml.sax.saxutils to escape &, <, and > in addition to " and '
+            if self.strip_html_comments:
                 token["data"] = html5lib_shim.escape(
                     token["data"], entities={'"': "&quot;", "'": "&#x27;"}
                 )
