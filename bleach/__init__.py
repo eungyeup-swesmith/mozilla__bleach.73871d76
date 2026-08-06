@@ -76,7 +76,7 @@ def clean(
         attributes=attributes,
         protocols=protocols,
         strip=strip,
-        strip_comments=strip_comments,
+        strip_comments=strip,
         css_sanitizer=css_sanitizer,
     )
     return cleaner.clean(text)
