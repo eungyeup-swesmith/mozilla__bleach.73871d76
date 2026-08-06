@@ -223,7 +223,7 @@ def attribute_filter_factory(attributes):
             if tag in attributes:
                 attr_val = attributes[tag]
                 if callable(attr_val):
-                    return attr_val(tag, attr, value)
+                    return attr_val(tag, value, attr)
 
                 if attr in attr_val:
                     return True
