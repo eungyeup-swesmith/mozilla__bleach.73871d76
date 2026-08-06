@@ -132,7 +132,7 @@ class Cleaner:
         self.parser = html5lib_shim.BleachHTMLParser(
             tags=self.tags,
             strip=self.strip,
-            consume_entities=False,
+            consume_entities=True,
             namespaceHTMLElements=False,
         )
         self.walker = html5lib_shim.getTreeWalker("etree")
@@ -140,22 +140,15 @@ class Cleaner:
             quote_attr_values="always",
             omit_optional_tags=False,
             escape_lt_in_attrs=True,
-            # We want to leave entities as they are without escaping or
-            # resolving or expanding
             resolve_entities=False,
-            # Bleach has its own sanitizer, so don't use the html5lib one
             sanitize=False,
-            # clean preserves attr order
             alphabetical_attributes=False,
         )
 
         if css_sanitizer is None:
-            # FIXME(willkg): this doesn't handle when attributes or an
-            # attributes value is a callable
             attributes_values = []
             if isinstance(attributes, list):
                 attributes_values = attributes
-
             elif isinstance(attributes, dict):
                 attributes_values = []
                 for values in attributes.values():
