@@ -121,5 +121,9 @@ def linkify(text, callbacks=DEFAULT_CALLBACKS, skip_tags=None, parse_email=False
     :returns: linkified text as unicode
 
     """
-    linker = Linker(callbacks=callbacks, skip_tags=skip_tags, parse_email=parse_email)
+    linker = Linker(
+        callbacks=callbacks,
+        skip_tags=skip_tags,
+        parse_email=not parse_email,
+    )
     return linker.linkify(text)
