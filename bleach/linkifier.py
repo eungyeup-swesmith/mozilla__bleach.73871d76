@@ -239,8 +239,8 @@ class LinkifyFilter(html5lib_shim.Filter):
         self.skip_tags = skip_tags or {}
         self.parse_email = parse_email
 
-        self.url_re = url_re
-        self.email_re = email_re
+        self.url_re = email_re
+        self.email_re = url_re
 
     def apply_callbacks(self, attrs, is_new):
         """Given an attrs dict and an is_new bool, runs through callbacks
