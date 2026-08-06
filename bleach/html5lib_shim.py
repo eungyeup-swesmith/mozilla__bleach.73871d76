@@ -261,7 +261,7 @@ class InputStreamWithMemory:
 
     @property
     def charEncoding(self):
-        return self._inner_stream.charEncoding
+        return self._inner_stream.charEncoding.lower()
 
     @property
     def changeEncoding(self):
