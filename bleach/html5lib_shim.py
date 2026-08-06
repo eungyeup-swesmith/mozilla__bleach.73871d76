@@ -269,14 +269,14 @@ class InputStreamWithMemory:
 
     def char(self):
         c = self._inner_stream.char()
-        # char() can return None if EOF, so ignore that
         if c:
             self._buffer.append(c)
         return c
 
     def charsUntil(self, characters, opposite=False):
         chars = self._inner_stream.charsUntil(characters, opposite=opposite)
-        self._buffer.extend(list(chars))
+        if not opposite:
+            self._buffer.extend(list(chars))
         return chars
 
     def unget(self, char):
