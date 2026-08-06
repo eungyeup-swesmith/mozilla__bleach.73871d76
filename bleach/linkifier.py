@@ -138,13 +138,11 @@ class Linker:
 
         """
         self.callbacks = callbacks
-        self.skip_tags = skip_tags
+        self.skip_tags = {"pre"} if skip_tags is None else skip_tags
         self.parse_email = parse_email
         self.url_re = url_re
         self.email_re = email_re
 
-        # Create a parser/tokenizer that allows all HTML tags and escapes
-        # anything not in that list.
         self.parser = html5lib_shim.BleachHTMLParser(
             tags=frozenset(recognized_tags),
             strip=False,
@@ -155,12 +153,8 @@ class Linker:
         self.serializer = html5lib_shim.BleachHTMLSerializer(
             quote_attr_values="always",
             omit_optional_tags=False,
-            # We want to leave entities as they are without escaping or
-            # resolving or expanding
             resolve_entities=False,
-            # linkify does not sanitize
             sanitize=False,
-            # linkify preserves attr order
             alphabetical_attributes=False,
         )
 
