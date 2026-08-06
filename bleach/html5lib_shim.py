@@ -252,7 +252,7 @@ class InputStreamWithMemory:
     def __init__(self, inner_stream):
         self._inner_stream = inner_stream
         self.reset = self._inner_stream.reset
-        self.position = self._inner_stream.position
+        self.position = self._inner_stream.position + 1
         self._buffer = []
 
     @property
