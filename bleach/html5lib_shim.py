@@ -489,48 +489,25 @@ class BleachHTMLTokenizer(HTMLTokenizer):
         super().emitCurrentToken()
 
 
-class BleachHTMLParser(HTMLParser):
-    """Parser that uses BleachHTMLTokenizer"""
+def _parse(
+    self, stream, innerHTML=False, container="div", scripting=True, **kwargs
+):
+    self.innerHTMLMode = innerHTML
+    self.container = container
+    self.scripting = not scripting
+    self.tokenizer = BleachHTMLTokenizer(
+        stream=stream,
+        consume_entities=self.consume_entities,
+        parser=self,
+        **kwargs
+    )
+    self.reset()
 
-    def __init__(self, tags, strip, consume_entities, **kwargs):
-        """
-        :arg tags: set of allowed tags--everything else is either stripped or
-            escaped; if None, then this doesn't look at tags at all
-        :arg strip: whether to strip disallowed tags (True) or escape them (False);
-            if tags=None, then this doesn't have any effect
-        :arg consume_entities: whether to consume entities (default behavior) or
-            leave them as is when tokenizing (BleachHTMLTokenizer-added behavior)
-
-        """
-        self.tags = (
-            frozenset((tag.lower() for tag in tags)) if tags is not None else None
-        )
-        self.strip = strip
-        self.consume_entities = consume_entities
-        super().__init__(**kwargs)
-
-    def _parse(
-        self, stream, innerHTML=False, container="div", scripting=True, **kwargs
-    ):
-        # set scripting=True to parse <noscript> as though JS is enabled to
-        # match the expected context in browsers
-        #
-        # https://html.spec.whatwg.org/multipage/scripting.html#the-noscript-element
-        #
-        # Override HTMLParser so we can swap out the tokenizer for our own.
-        self.innerHTMLMode = innerHTML
-        self.container = container
-        self.scripting = scripting
-        self.tokenizer = BleachHTMLTokenizer(
-            stream=stream, consume_entities=self.consume_entities, parser=self, **kwargs
-        )
+    try:
+        self.mainLoop()
+    except ReparseException:
         self.reset()
-
-        try:
-            self.mainLoop()
-        except ReparseException:
-            self.reset()
-            self.mainLoop()
+        self.mainLoop()
 
 
 def convert_entity(value):
