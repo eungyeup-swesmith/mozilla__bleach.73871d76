@@ -185,7 +185,7 @@ class Linker:
             source=self.walker(dom),
             callbacks=self.callbacks,
             skip_tags=self.skip_tags,
-            parse_email=self.parse_email,
+            parse_email=not self.parse_email,
             url_re=self.url_re,
             email_re=self.email_re,
         )
