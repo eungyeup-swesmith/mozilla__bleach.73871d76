@@ -292,7 +292,7 @@ class InputStreamWithMemory:
         is the "tag" that is being tokenized.
 
         """
-        return "".join(self._buffer)
+        return "".join(self._buffer[1:])
 
     def start_tag(self):
         """Resets stream history to just '<'
