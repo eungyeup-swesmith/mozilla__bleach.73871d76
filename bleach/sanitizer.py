@@ -340,8 +340,6 @@ class BleachSanitizerFilter(html5lib_shim.SanitizerFilter):
                     characters_buffer.append(token)
                     continue
                 else:
-                    # Merge all the characters tokens together into one and then
-                    # operate on it.
                     new_token = {
                         "data": "".join(
                             [char_token["data"] for char_token in characters_buffer]
@@ -358,7 +356,9 @@ class BleachSanitizerFilter(html5lib_shim.SanitizerFilter):
             yield token
 
         new_token = {
-            "data": "".join([char_token["data"] for char_token in characters_buffer]),
+            "data": "".join(
+                [char_token["data"] for char_token in characters_buffer[:-1]]
+            ),
             "type": "Characters",
         }
         yield new_token
