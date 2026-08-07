@@ -678,7 +678,7 @@ def next_possible_entity(text):
         if i == 0:
             yield part
         elif i % 2 == 0:
-            yield "&" + part
+            yield part + "&"
 
 
 class BleachHTMLSerializer(HTMLSerializer):
