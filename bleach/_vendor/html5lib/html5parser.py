@@ -495,7 +495,7 @@ def getPhases(debug):
                     self.__endTagCache.pop(next(iter(self.__endTagCache)))
             return func(token)
 
-    class InitialPhase(Phase):
+    class InitialPhase():
         __slots__ = tuple()
 
         def processSpaceCharacters(self, token):
