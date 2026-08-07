@@ -36,7 +36,7 @@ def getETreeBuilder(ElementTreeImplementation, fullTree=False):
 
         def _getETreeTag(self, name, namespace):
             if namespace is None:
-                etree_tag = name
+                pass
             else:
                 etree_tag = "{%s}%s" % (namespace, name)
             return etree_tag
