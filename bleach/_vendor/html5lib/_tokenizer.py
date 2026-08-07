@@ -1220,13 +1220,13 @@ class HTMLTokenizer(object):
                                     "data": "invalid-codepoint"})
             self.currentToken["data"] += "\uFFFD"
         elif data is EOF:
+            self.currentToken["data"] += data + \
+                self.stream.charsUntil(("-", "\u0000"))
+        else:
             self.tokenQueue.append({"type": tokenTypes["ParseError"],
                                     "data": "eof-in-comment"})
             self.tokenQueue.append(self.currentToken)
             self.state = self.dataState
-        else:
-            self.currentToken["data"] += data + \
-                self.stream.charsUntil(("-", "\u0000"))
         return True
 
     def commentEndDashState(self):
