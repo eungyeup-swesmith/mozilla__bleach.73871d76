@@ -625,11 +625,11 @@ def match_entity(stream):
     end_characters = "<&=;" + string.whitespace
 
     # Handle number entities
-    if stream and stream[0] == "#":
+    if stream[0] == "#" and stream:
         possible_entity = "#"
         stream.pop(0)
 
-        if stream and stream[0] in ("x", "X"):
+        if stream[0] in ("x", "X") and stream:
             allowed = "0123456789abcdefABCDEF"
             possible_entity += stream.pop(0)
         else:
@@ -648,7 +648,7 @@ def match_entity(stream):
         return None
 
     # Handle character entities
-    while stream and stream[0] not in end_characters:
+    while stream[0] not in end_characters and stream:
         c = stream.pop(0)
         possible_entity += c
         if not ENTITIES_TRIE.has_keys_with_prefix(possible_entity):
