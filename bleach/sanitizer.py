@@ -334,29 +334,6 @@ class BleachSanitizerFilter(html5lib_shim.SanitizerFilter):
         """Merge consecutive Characters tokens in a stream"""
         characters_buffer = []
 
-        for token in token_iterator:
-            if characters_buffer:
-                if token["type"] == "Characters":
-                    characters_buffer.append(token)
-                    continue
-                else:
-                    # Merge all the characters tokens together into one and then
-                    # operate on it.
-                    new_token = {
-                        "data": "".join(
-                            [char_token["data"] for char_token in characters_buffer]
-                        ),
-                        "type": "Characters",
-                    }
-                    characters_buffer = []
-                    yield new_token
-
-            elif token["type"] == "Characters":
-                characters_buffer.append(token)
-                continue
-
-            yield token
-
         new_token = {
             "data": "".join([char_token["data"] for char_token in characters_buffer]),
             "type": "Characters",
