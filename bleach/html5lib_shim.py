@@ -307,17 +307,6 @@ class InputStreamWithMemory:
 class BleachHTMLTokenizer(HTMLTokenizer):
     """Tokenizer that doesn't consume character entities"""
 
-    def __init__(self, consume_entities=False, **kwargs):
-        super().__init__(**kwargs)
-
-        self.consume_entities = consume_entities
-
-        # Wrap the stream with one that remembers the history
-        self.stream = InputStreamWithMemory(self.stream)
-
-        # Remember the last token emitted; needed for block element spacing
-        self.emitted_last_token = None
-
     def __iter__(self):
         last_error_token = None
 
