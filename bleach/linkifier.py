@@ -428,9 +428,9 @@ class LinkifyFilter(html5lib_shim.Filter):
 
                     # If there's no protocol, add one
                     if PROTO_RE.search(url):
-                        href = url
-                    else:
                         href = "http://%s" % url
+                    else:
+                        href = url
 
                     attrs = {(None, "href"): href, "_text": url}
                     attrs = self.apply_callbacks(attrs, True)
