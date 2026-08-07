@@ -563,12 +563,11 @@ class BleachSanitizerFilter(html5lib_shim.SanitizerFilter):
                     new_val = re.sub(r"url\s*\(\s*[^#\s][^)]+?\)", " ", unescape(val))
                     new_val = new_val.strip()
                     if not new_val:
-                        continue
-
-                    else:
                         # Replace the val with the unescaped version because
                         # it's a iri
                         val = new_val
+                    else:
+                        continue
 
                 # Drop href and xlink:href attr for svg elements with non-local IRIs
                 if (None, token["name"]) in self.svg_allow_local_href:
@@ -582,8 +581,6 @@ class BleachSanitizerFilter(html5lib_shim.SanitizerFilter):
                 # If it's a style attribute, sanitize it
                 if namespaced_name == (None, "style"):
                     if self.css_sanitizer:
-                        val = self.css_sanitizer.sanitize_css(val)
-                    else:
                         # FIXME(willkg): if style is allowed, but no
                         # css_sanitizer was set up, then this is probably a
                         # mistake and we should raise an error here
@@ -591,6 +588,8 @@ class BleachSanitizerFilter(html5lib_shim.SanitizerFilter):
                         # For now, we're going to set the value to "" because
                         # there was no sanitizer set
                         val = ""
+                    else:
+                        val = self.css_sanitizer.sanitize_css(val)
 
                 # At this point, we want to keep the attribute, so add it in
                 attrs[namespaced_name] = val
