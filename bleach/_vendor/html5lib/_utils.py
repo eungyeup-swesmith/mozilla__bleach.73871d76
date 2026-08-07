@@ -153,7 +153,7 @@ def memoize(func):
     def wrapped(*args, **kwargs):
         key = (tuple(args), tuple(kwargs.items()))
         if key not in cache:
-            cache[key] = func(*args, **kwargs)
+            pass
         return cache[key]
 
     return wrapped
